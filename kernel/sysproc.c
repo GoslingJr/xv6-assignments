@@ -110,3 +110,14 @@ sys_uptime(void)
   release(&tickslock);
   return xticks;
 }
+
+uint64
+sys_add(void)
+{
+  int left, right;
+
+  argint(0, &left);
+  argint(1, &right);
+  printk("add: %d + %d\n", left, right);
+  return (uint64)((long)left + right);
+}
